@@ -32,6 +32,7 @@ export const AIRLINES: { display: string; value: string }[] = [
   { display: 'Cathay Pacific', value: 'Cathay Pacific' },
   { display: 'EVA Air', value: 'EVA Air' },
   { display: 'Vietnam Airlines', value: 'Vietnam Airlines' },
+  { display: 'Vietjet', value: 'Vietjet' },
   { display: 'Qantas', value: 'Qantas' }
 ]
 
