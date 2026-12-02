@@ -5,7 +5,7 @@ One app for trip planning (**Wanderlog**), eateries (**Savorlog**) and other pla
 login and one database (its own Supabase project; the old Wanderlog site and
 database are separate and untouched). Live at https://hellohanh.github.io/hanhs-log/
 
-## Current state (Session 19, NOV 20 2026)
+## Current state (Session 21, DEC 1 2026)
 
 | Milestone | Status |
 |---|---|
@@ -97,7 +97,7 @@ database are separate and untouched). Live at https://hellohanh.github.io/hanhs-
   - all workflow actions run on Node 24 (L42).
 
 ## What's next
-1. **Try session 19 on the phone and the Z Fold 8**: the layout toggle (lower-left icon + ☰), the capped Search sheet, My location on Foodie Finds, Open in Apple Maps. Try the Fold8 folded and opened; re-add the home-screen app to get the new icon.
+1. **Try sessions 19–21 on the phone and the Z Fold 8**: the round layout button in the map buttons, the Conversion page (☰ → Conversion, also offline), overnight travel showing on the next trip, the Reload pill, closed sheets with the Search / list bar, Vietjet in the airline picker, the capped Search sheet, My location on Foodie Finds, Open in Apple Maps. Try the Fold8 folded and opened; re-add the home-screen app to get the new icon.
 2. **Try sessions 16–17 on the phone**: hold it sideways on a trip and scroll across a locked day; try the text size chip; rate a place from its popup; fill in a phone number from an edit panel.
 3. **Try offline on the phone**: open a trip, airplane mode, change a note, back online; check the picker with a second device (E122–E124).
 4. **Check Roaminglog live**: the Spot List and a trip after a full refresh; in the import queue tap Bib on Bib places (E118).
@@ -162,7 +162,7 @@ Also open: **Q6** (American icon names: chicken bucket, curly fries, chili bowl,
    Check it on your phone and laptop.
 3. Click **Merge** (use "Create a merge commit"). The live site updates in about two minutes.
 
-Git history is the full record. A zip snapshot is also made at each Stop Protocol (latest: S019 NOV 20 2026).
+Git history is the full record. A zip snapshot is also made at each Stop Protocol (latest: S021 DEC 1 2026).
 
 ## Database
 Hanh's Log has its own Supabase project (live Wanderlog's database is never touched). It has its own rules, nightly
