@@ -732,3 +732,44 @@ M3 step 4: adding and editing pins, and scheduling them onto itinerary days. Con
 - Try sessions 16–18 on the phone still outstanding; re-add the home-screen app for the icon.
 - Then: offline on the phone; phone step 3 (add/edit forms, mockup first at 412 × 891); the Map check results on the six looks; the import queue; M5.2b (migration 0027 or later); Q6/Q7; M6; M7.
 - Parked: monetization (project doc).
+
+## Session 20 — 2026-11-22
+
+**Goal:** tidy the phone controls (layout button, Reload, sheets), add a currency Conversion page, and carry overnight travel into the next trip.
+
+**Decisions made:** E144 (layout toggle is a round map button, first in each set; floating pill removed), E145 (`/convert` page, trip currency over USD, daily-cached rates), E146 (overnight travel shows on the next-leg trip from 00:00, read only, "Continues from"), E147 (44 px Reload pill, bigger handle touch area), E148 (closed sheets leave no handle, trips open closed, Search / list bar on Foodie Finds and Spot List; Foodie List and Spot List names).
+
+**Built and merged (pull requests with previews and green checks):**
+- #140, #141: layout button in the map buttons (`LayoutToggle.tsx`, `TripMap.tsx`, `SavorMap.tsx`).
+- #142: Conversion page (`ConvertPage.tsx`, `lib/currency.ts`, `lib/rates.ts`, `PhoneMenu.tsx`, `TripList.tsx`); `conversion.spec.ts`.
+- #143: overnight travel into the next trip (`itineraryDays.ts`, `ItineraryPanel.tsx`, `TripPage.tsx`); `overnight-next-trip.spec.ts`.
+- #144: Reload pill and sheet handle.
+- #145: sheets vanish when closed; Search / list bar; renames.
+
+**Lessons:** L81 (run the full browser suite before pushing; #142 went red on two older ☰ tests, then was fixed).
+
+**Stop Protocol:** not run at the time; documented in session 21's Stop Protocol (L71/L75).
+
+## Session 21 — 2026-12-01
+
+**Goal:** add Vietjet (flying it within Vietnam) to Wanderlog's airline picker.
+
+**Decisions made:** E149 (Vietjet in the airline picker, with Hanh's tail logo at 50 × 50).
+
+**Built and merged:**
+- #146: `Vietjet` in `AIRLINES` (`lib/airports.ts`) and `public/airlines/vietjet.png`.
+- Plus this PR: the session 20 and 21 docs, and SKILL.md's stale migration numbers corrected (next free is **0027**).
+
+**Done outside code:** deleted the two oldest chats in the Claude project ("M3 next item", "Site font update"). Hanh supplied the Vietjet tail image (the first logo source was wrong).
+
+**Lessons:** L82 (check an uploaded image's transparency before processing).
+
+**Open questions:** Q6 (American icon names), Q7 (no lobster icon).
+
+**Stop Protocol completed:** zip `S021 DEC 1 2026 Hanhs Log.zip` produced and presented.
+
+**Next session starts at:**
+- Try sessions 19–21 on the phone and the Z Fold 8 (README What's next 1), including a Vietjet flight on the Vietnam trip.
+- Then: offline on the phone; phone step 3 (add/edit forms, mockup first); the import queue; M5.2b (migration 0027); Q6/Q7; M6; M7.
+- Tidy-up for Hanh: delete merged branches on GitHub; tick "Automatically delete head branches".
+- Parked: monetization (project doc).
