@@ -3,7 +3,7 @@
 // Google Material Symbols names or Hanh's own drawings (src/assets/pin-icons).
 // Keys are what the database stores; labels are what people see.
 
-export type CategoryKey = 'accommodation' | 'airport' | 'attraction' | 'shopping' | 'transport' | 'food'
+export type CategoryKey = 'accommodation' | 'airport' | 'attraction' | 'shopping' | 'transport' | 'money' | 'food'
 
 export interface Leaf {
   key: string
@@ -197,6 +197,22 @@ export const CATEGORIES: Category[] = [
       s('Parking', 'local_parking', '#052A20')
     ]
   },
+  {
+    // Session 22 (E150): banks, ATMs, money exchange and gold shops, in money
+    // green #2E7D32 (Hanh's pick B). Google icons in the pins until Hanh draws
+    // line art for them (artFor gives none yet).
+    key: 'money',
+    label: 'Money',
+    icon: 'payments',
+    color: '#2E7D32',
+    subLabel: 'Type',
+    subs: [
+      s('Bank', 'account_balance', '#2E7D32'),
+      s('ATM', 'local_atm', '#2E7D32'),
+      s('Money exchange', 'currency_exchange', '#2E7D32'),
+      s('Gold shop', 'payments', '#2E7D32')
+    ]
+  },
   { key: 'airport', label: 'Airport', icon: 'flight', color: '#7F77DD', subs: [] }
 ]
 
@@ -223,8 +239,8 @@ export interface CategoryPath {
  * out on purpose — they're also Vietnamese name words (Hội An, Phở A Long).
  */
 const SMALL_WORDS = new Set(['of', 'the', 'and', 'in', 'on', 'at', 'by', 'for', 'to', 'de', 'la'])
-/** Words always written in capitals (Hanh, session 14). */
-const ALL_CAPS = new Set(['bbq'])
+/** Words always written in capitals (Hanh, session 14; ATM for Money spots, session 22). */
+const ALL_CAPS = new Set(['bbq', 'atm'])
 export function titleCase(s: string): string {
   return s
     .toLocaleLowerCase()
@@ -296,11 +312,13 @@ export const byPlaceName = (a: unknown, b: unknown) => collator.compare((a as { 
  * Hanh's line-art icon (session 11, Icon Set 1 at the medium even line
  * weight, in assets/pin-icons as ls_<key>.svg) for every non-food category,
  * group and type. Used inside the map pins and the pin popup only; small UI
- * (list rows, itinerary blocks) keeps `icon`. Nom-Nom has none yet.
+ * (list rows, itinerary blocks) keeps `icon`. Nom-Nom and Money have none yet.
  */
 export function artFor(category: string, key: string): string | null {
-  return category === 'food' ? null : `ls_${key.replace(/-/g, '_')}`
+  return NO_ART.has(category) ? null : `ls_${key.replace(/-/g, '_')}`
 }
+/** Categories without line art yet: Nom-Nom, and Money (session 22) until Hanh draws it. */
+const NO_ART = new Set(['food', 'money'])
 
 export function pinLook(p: CategoryPath): { color: string; icon: string; art: string | null; label: string; parts: string[] } {
   const c = categoryOf(p.category)

@@ -74,6 +74,7 @@ Every level is collapsed by default and opens with its arrow.
 | Attraction | Berry family | `flag` | 3 (group › type) |
 | Shopping | `#639922` | `local_mall` | 2 |
 | Transport | `#1D9E75` | `train` | 2 |
+| Money (session 22) | `#2E7D32` | `payments` | 2 |
 | Nom-Nom (food) | `#D85A30` | `restaurant` | 3 (cuisine › dish) |
 
 ### Accommodation (shades of blue)
@@ -117,6 +118,17 @@ Every level is collapsed by default and opens with its arrow.
 | Car / motorbike rental | `directions_car` | `#0A4836` |
 | Taxi / ride pick-up | `local_taxi` | `#08392B` |
 | Parking | `local_parking` | `#052A20` |
+
+### Money (session 22, E150; money green, one colour)
+| Sub-category | Icon | Colour |
+|---|---|---|
+| Bank | `account_balance` | `#2E7D32` |
+| ATM | `local_atm` | `#2E7D32` |
+| Money exchange | `currency_exchange` | `#2E7D32` |
+| Gold shop | `payments` | `#2E7D32` |
+
+Money places are spots (Spot List, migration 0027). No line art yet: the pins and
+popup show these Google icons until Hanh draws them (`artFor` gives none).
 
 ## Nom-Nom (E32)
 
