@@ -8,6 +8,7 @@ import { googleSuggestion, joinName, plainName } from '../../src/lib/placeName'
 
 test('name rules: BBQ, Google suggestion, exact spelling kept', () => {
   expect(joinName('korean bbq house', '')).toBe('Korean BBQ House')
+  expect(joinName('vietcombank atm', '')).toBe('Vietcombank ATM') // session 22
   expect(joinName('', 'MÀU')).toBe('Màu') // typed capitals still tidied…
   expect(joinName('', 'MÀU', { local: true })).toBe('MÀU') // …unless it's Google's spelling
   expect(plainName('Bánh Xèo 46A')).toBe('banh xeo 46a')
