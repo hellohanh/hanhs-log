@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { test, expect } from '@playwright/test'
 import { fakeSupabase, FRIEND, setTime, expectTime } from './fake-supabase'
 
@@ -236,6 +237,28 @@ test('Districts chip: shows only while an HCMC district is in view', async () =>
   // Panned out to sea off Vũng Tàu, and over Hà Nội: no district in view.
   expect(anyDistrictInView({ south: 10.2, north: 10.3, west: 107.3, east: 107.4 })).toBe(false)
   expect(anyDistrictInView({ south: 20.98, north: 21.06, west: 105.78, east: 105.9 })).toBe(false)
+})
+
+test('Old Quarter: drawn only when in view, and its box matches the outline file', async () => {
+  const { oldQuarterInView, OLD_QUARTER_BOX } = await import('../../src/lib/districts')
+  // Hà Nội at zoom 13, and close up inside it.
+  expect(oldQuarterInView({ south: 20.98, north: 21.06, west: 105.78, east: 105.9 }, 13)).toBe(true)
+  expect(oldQuarterInView({ south: 21.034, north: 21.036, west: 105.849, east: 105.851 }, 17)).toBe(true)
+  // All of Việt Nam (a speck), just south of Hoàn Kiếm Lake, and central HCMC.
+  expect(oldQuarterInView({ south: 8, north: 24, west: 100, east: 112 }, 6)).toBe(false)
+  expect(oldQuarterInView({ south: 21.01, north: 21.025, west: 105.84, east: 105.86 }, 15)).toBe(false)
+  expect(oldQuarterInView({ south: 10.74, north: 10.81, west: 106.65, east: 106.75 }, 13)).toBe(false)
+
+  // The lighter line goes with the map look, not the site's theme.
+  const { MAP_LOOKS, isDarkLook } = await import('../../src/lib/mapStyles')
+  expect(MAP_LOOKS.filter(isDarkLook).map(l => l.key)).toEqual(['google-dark', 'dark'])
+
+  const file = JSON.parse(readFileSync('public/hanoi-old-quarter.geojson', 'utf8'))
+  const ring: [number, number][] = file.features[0].geometry.coordinates[0]
+  expect(ring[0]).toEqual(ring[ring.length - 1]) // one closed outline
+  const lng = ring.map(p => p[0])
+  const lat = ring.map(p => p[1])
+  expect([Math.min(...lat), Math.max(...lat), Math.min(...lng), Math.max(...lng)]).toEqual(OLD_QUARTER_BOX)
 })
 
 test('itinerary panel: closed by default, opens with a tab per trip date, widens, and remembers', async ({ page }) => {

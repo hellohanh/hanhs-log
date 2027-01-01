@@ -30,3 +30,18 @@ export const DISTRICT_BOXES: [string, number, number, number, number][] = [
 export function anyDistrictInView(v: { south: number; north: number; west: number; east: number }): boolean {
   return DISTRICT_BOXES.some(([, s, n, w, e]) => s <= v.north && n >= v.south && w <= v.east && e >= v.west)
 }
+
+// ---- Hà Nội Old Quarter (session 23) ----
+// Outline box (south, north, west, east) of public/hanoi-old-quarter.geojson.
+// Regenerate if that file changes.
+export const OLD_QUARTER_BOX: [number, number, number, number] = [21.028869, 21.0406866, 105.8444581, 105.8559161]
+/** Zoomed out further than this, the outline is only a speck, so it isn't drawn. */
+export const OLD_QUARTER_ZOOM = 12
+/** The name pill is wider than the quarter until this zoom. */
+export const OLD_QUARTER_NAME_ZOOM = 13
+
+/** True when the map view overlaps the Old Quarter, zoomed in enough to see it. */
+export function oldQuarterInView(v: { south: number; north: number; west: number; east: number }, zoom: number): boolean {
+  const [s, n, w, e] = OLD_QUARTER_BOX
+  return zoom >= OLD_QUARTER_ZOOM && s <= v.north && n >= v.south && w <= v.east && e >= v.west
+}

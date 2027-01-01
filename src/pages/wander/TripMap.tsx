@@ -3,9 +3,11 @@ import { createPortal } from 'react-dom'
 import { useMapPopup } from './mapPopup'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { loadGoogleMaps } from '../../lib/googleMaps'
-import { MAP_LOOKS, canHidePins, lookOptions, mapKind, readLook, readPins, saveLook, savePins, DEFAULT_LOOK, type MapLook, type Mode, type Swatch } from '../../lib/mapStyles'
+import { MAP_LOOKS, canHidePins, lookOptions, mapKind, readLook, readPins, saveLook, savePins, DEFAULT_LOOK, type MapLook, type Mode, type Swatch, isDarkLook } from '../../lib/mapStyles'
 import { type City } from '../../lib/city'
 import { anyDistrictInView } from '../../lib/districts'
+import { makeLabel } from './mapLabel'
+import OldQuarter from './OldQuarter'
 import { type Bounds } from '../../lib/countryBounds'
 import { MODE_COLOR, type RouteSeg } from '../../lib/directions'
 import { useIsDark } from '../../lib/theme'
@@ -368,6 +370,7 @@ export default function TripMap({
     <div className={styles.wrap}>
       {popupEl && popup ? createPortal(popup, popupEl) : null}
       <div ref={box} className={styles.map} role="region" aria-label="Map" />
+      <OldQuarter map={map} dark={isDarkLook(look)} />
       {notice && <p className={styles.notice} role="status">{notice}</p>}
       {map && !phone && <CameraControl map={map} home={resetView} tiltable={tiltable} right={rightInset + 16} inset={rightInset} />}
       {ready && phone && (
@@ -625,28 +628,4 @@ class Districts {
     if (!this.loaded) return
     for (const lab of this.labels) lab.setMap(this.wanted ? this.map : null)
   }
-}
-
-function makeLabel(text: string, at: google.maps.LatLngLiteral): google.maps.OverlayView {
-  class Label extends google.maps.OverlayView {
-    private el: HTMLDivElement | null = null
-    onAdd() {
-      this.el = document.createElement('div')
-      this.el.className = styles.districtPill
-      this.el.textContent = text
-      this.getPanes()?.overlayLayer.appendChild(this.el)
-    }
-    draw() {
-      const p = this.getProjection()?.fromLatLngToDivPixel(new google.maps.LatLng(at))
-      if (p && this.el) {
-        this.el.style.left = `${p.x}px`
-        this.el.style.top = `${p.y}px`
-      }
-    }
-    onRemove() {
-      this.el?.remove()
-      this.el = null
-    }
-  }
-  return new Label()
 }

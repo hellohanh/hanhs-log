@@ -3,9 +3,10 @@ import { useMapPopup } from '../wander/mapPopup'
 import GPinsIcon from '../../components/GPinsIcon'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { loadGoogleMaps } from '../../lib/googleMaps'
-import { MAP_LOOKS, canHidePins, lookOptions, mapKind, readLook, readPins, saveLook, savePins, DEFAULT_LOOK, type MapLook, type Mode, type Swatch } from '../../lib/mapStyles'
+import { MAP_LOOKS, canHidePins, lookOptions, mapKind, readLook, readPins, saveLook, savePins, DEFAULT_LOOK, type MapLook, type Mode, type Swatch, isDarkLook } from '../../lib/mapStyles'
 import { useIsDark } from '../../lib/theme'
 import CameraControl from '../wander/CameraControl'
+import OldQuarter from '../wander/OldQuarter'
 import MapCheck from '../../components/MapCheck'
 import { glideTo } from '../../lib/glide'
 import { makePinLayer, type MapPin, type PinLayer } from '../wander/mapPinLayer'
@@ -252,6 +253,7 @@ export default function SavorMap({
     <div className={styles.wrap}>
       {popupEl && popup ? createPortal(popup, popupEl) : null}
       <div ref={box} className={styles.map} role="region" aria-label="Map" />
+      <OldQuarter map={map} dark={isDarkLook(look)} />
       {(locating || notice) && <p className={styles.notice} role="status">{locating || notice}</p>}
       {map && !phone && <CameraControl map={map} home={home} tiltable={tiltable} right={16} />}
       {ready && (
