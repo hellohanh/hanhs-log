@@ -175,3 +175,17 @@
 .locTitle { margin: 0 0 8px; font-weight: 600; }
 .locSteps { margin: 0 0 12px; padding-left: 20px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
 .locOk { display: block; margin-left: auto; min-height: 40px; padding: 0 20px; border-radius: var(--pill); border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+
+/* Old Quarter outline credit: very tiny, just above Google's logo (Hanh, session 23). */
+.osmCredit {
+  position: absolute;
+  left: 6px;
+  bottom: 28px;
+  z-index: 1;
+  color: #3C4043;
+  font-size: 8px;
+  line-height: 1;
+  text-decoration: none;
+  text-shadow: 0 0 2px #FFFFFF, 0 0 2px #FFFFFF, 0 0 2px #FFFFFF;
+}
+.osmCreditDark { color: #D5D8DC; text-shadow: 0 0 2px #000000, 0 0 2px #000000, 0 0 2px #000000; }

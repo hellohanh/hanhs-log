@@ -168,6 +168,9 @@ export const MAP_LOOKS: MapLook[] = [
     swatch: { land: '#4B5442', water: '#2D4450', road: '#C9C2A6', highway: '#E3C770', park: '#3D5233' } }
 ]
 
+/** True for the two dark maps: Google dark and our own Dark. */
+export const isDarkLook = (look: MapLook): boolean => look.key === 'google-dark' || look.key === 'dark'
+
 export type Mode = 'light' | 'dark'
 export const DEFAULT_LOOK: Record<Mode, string> = { light: 'standard', dark: 'google-dark' }
 const lookKey = (mode: Mode) => `hanhs-log-map-look-${mode}`
